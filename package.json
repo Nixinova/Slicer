@@ -11,5 +11,8 @@
     "manipulation"
   ],
   "author": "Nixinova (https://nixinova.com)",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "sharp": "^0.35.3"
+  }
 }
