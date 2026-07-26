@@ -30,14 +30,35 @@ async function main() {
     const width = meta.width;
     const height = meta.height;
 
+    // Work out diagonal bounds based on the alpha channel of the first image
+    const alpha = await sharp(images[0])
+        .ensureAlpha()
+        .extractChannel('alpha')
+        .raw()
+        .toBuffer();
+
+    let minDiag = Infinity;
+    let maxDiag = -Infinity;
+
+    for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+            if (alpha[y * width + x] > 0) {
+                const d = x + y;
+
+                if (d < minDiag) minDiag = d;
+                if (d > maxDiag) maxDiag = d;
+            }
+        }
+    }
+
     const n = images.length;
 
     // Create each diagonal slice as an overlay
     const overlays = [];
 
     for (let i = 0; i < n; i++) {
-        const start = (i / n) * (width + height);
-        const end = ((i + 1) / n) * (width + height);
+        const start = minDiag + (i / n) * (maxDiag - minDiag);
+        const end = minDiag + ((i + 1) / n) * (maxDiag - minDiag);
 
         const mask = await sharp(Buffer.from(`
             <svg width="${width}" height="${height}">
