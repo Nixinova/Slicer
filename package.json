@@ -1,0 +1,15 @@
+{
+  "name": "slicer",
+  "version": "0.0.0",
+  "description": "Construct a new image sliced from a collection of input images",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "image",
+    "manipulation"
+  ],
+  "author": "Nixinova (https://nixinova.com)",
+  "license": "ISC"
+}
